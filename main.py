@@ -13,9 +13,7 @@ def solve(data):
     for block in data.split(b"\n\n"):
         if not block:
             continue
-        rows = block.split(b"\n")
-        if rows[-1] == b"":
-            rows.pop()
+        rows = block.strip(b"\n").split(b"\n")
         cols = len(rows[0])
         width = cols + 2
         wall_row = b"#" * width
